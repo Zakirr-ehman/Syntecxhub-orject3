@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabbed Content Section</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#d9cfff,#b8b5ff);
+    }
+
+    .container{
+      width:90%;
+      max-width:700px;
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+      color:#4b0082;
+    }
+
+    /* Tabs */
+    .tabs{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .tab-btn{
+      padding:12px 20px;
+      border:none;
+      border-radius:8px;
+      background:#ddd;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .tab-btn:hover{
+      background:#cfc4ff;
+    }
+
+    .tab-btn.active{
+      background:#4b0082;
+      color:white;
+    }
+
+    /* Content */
+    .tab-content{
+      display:none;
+      padding:20px;
+      background:#f5f3ff;
+      border-radius:10px;
+      animation:fade 0.4s ease;
+    }
+
+    .tab-content.active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .tab-content h2{
+      color:#4b0082;
+      margin-bottom:10px;
+    }
+
+    .tab-content p{
+      color:#333;
+      line-height:1.6;
+    }
+
+    /* Responsive */
+    @media(max-width:600px){
+
+      .tab-btn{
+        width:100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Tabbed Content Section</h1>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab(0)">Overview</button>
+      <button class="tab-btn" onclick="showTab(1)">Info</button>
+      <button class="tab-btn" onclick="showTab(2)">Contact</button>
+    </div>
+
+    <!-- Content -->
+    <div class="tab-content active">
+      <h2>Overview</h2>
+      <p>
+        Welcome to our website. This section gives a quick overview
+        about our services and features.
+      </p>
+    </div>
+
+    <div class="tab-content">
+      <h2>Info</h2>
+      <p>
+        We create responsive websites using HTML, CSS, and JavaScript
+        with modern UI designs and smooth animations.
+      </p>
+    </div>
+
+    <div class="tab-content">
+      <h2>Contact</h2>
+      <p>
+        Email: zakirrehman727@gmail.com <br>
+        Phone: +92 3494849623
+      </p>
+    </div>
+
+  </div>
+
+<script>
+
+  const tabs = document.querySelectorAll(".tab-btn");
+  const contents = document.querySelectorAll(".tab-content");
+
+  function showTab(index){
+
+    tabs.forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+    contents.forEach(content => {
+      content.classList.remove("active");
+    });
+
+    tabs[index].classList.add("active");
+    contents[index].classList.add("active");
+  }
+
+</script>
+
+</body>
+</html>

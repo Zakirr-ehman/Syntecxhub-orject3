@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#d9cfff,#b8b5ff);
+    }
+
+    .quiz-container{
+      width:90%;
+      max-width:500px;
+      background:#fff;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      transition:0.3s;
+    }
+
+    h1{
+      text-align:center;
+      color:#4b0082;
+      margin-bottom:20px;
+    }
+
+    #question{
+      font-size:22px;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .option{
+      background:#f1f1f1;
+      padding:12px;
+      margin:10px 0;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .option:hover{
+      background:#dcd6ff;
+    }
+
+    .selected{
+      background:#8a7dff;
+      color:white;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      margin-top:20px;
+      border:none;
+      border-radius:8px;
+      background:#4b0082;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#360061;
+    }
+
+    #result{
+      text-align:center;
+      font-size:24px;
+      color:#4b0082;
+      margin-top:20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-container">
+    <h1>Quiz App</h1>
+
+    <div id="quiz">
+      <h2 id="question"></h2>
+
+      <div id="options"></div>
+
+      <button id="nextBtn">Next</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+<script>
+
+const quizData = [
+  {
+    question: "What does HTML stand for?",
+    options: [
+      "Hyper Text Markup Language",
+      "Home Tool Markup Language",
+      "Hyperlinks Text Mark Language",
+      "Hyper Tool Multi Language"
+    ],
+    answer: "Hyper Text Markup Language"
+  },
+
+  {
+    question: "Which language is used for styling web pages?",
+    options: ["HTML", "CSS", "Python", "Java"],
+    answer: "CSS"
+  },
+
+  {
+    question: "Which language is used for web functionality?",
+    options: ["C++", "Java", "JavaScript", "PHP"],
+    answer: "JavaScript"
+  },
+
+  {
+    question: "Which tag is used for images in HTML?",
+    options: ["<img>", "<image>", "<pic>", "<src>"],
+    answer: "<img>"
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedOption = null;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+const resultEl = document.getElementById("result");
+
+function loadQuestion() {
+
+  selectedOption = null;
+
+  const currentQuiz = quizData[currentQuestion];
+
+  questionEl.innerText = currentQuiz.question;
+
+  optionsEl.innerHTML = "";
+
+  currentQuiz.options.forEach(option => {
+
+    const div = document.createElement("div");
+
+    div.classList.add("option");
+
+    div.innerText = option;
+
+    div.addEventListener("click", () => {
+
+      document.querySelectorAll(".option").forEach(opt => {
+        opt.classList.remove("selected");
+      });
+
+      div.classList.add("selected");
+
+      selectedOption = option;
+    });
+
+    optionsEl.appendChild(div);
+  });
+}
+
+nextBtn.addEventListener("click", () => {
+
+  if(selectedOption === null){
+    alert("Please select an answer!");
+    return;
+  }
+
+  if(selectedOption === quizData[currentQuestion].answer){
+    score++;
+  }
+
+  currentQuestion++;
+
+  if(currentQuestion < quizData.length){
+    loadQuestion();
+  }
+  else{
+    showResult();
+  }
+});
+
+function showResult(){
+
+  document.getElementById("quiz").style.display = "none";
+
+  resultEl.innerHTML = `
+    <h2>Your Score: ${score}/${quizData.length}</h2>
+    <button onclick="location.reload()">Restart Quiz</button>
+  `;
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
